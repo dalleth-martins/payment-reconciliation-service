@@ -1,6 +1,6 @@
 plugins {
 	id 'java'
-	id 'org.springframework.boot' version '4.2.1'
+	id 'org.springframework.boot' version '3.5.16'
 	id 'io.spring.dependency-management' version '1.1.7'
 }
 
@@ -18,7 +18,11 @@ repositories {
 }
 
 dependencies {
-	implementation 'org.springframework.boot:spring-boot-starter'
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+
+//	implementation 'org.camunda.bpm.springboot:camunda-bpm-spring-boot-starter:7.24.0' //ele vai executar os processos do BPM
+//	implementation 'org.camunda.bpm.springboot:camunda-bpm-spring-boot-starter-webapp:7.24.0' //Vai dar suport pro Cockpit (tela do camunda)
+
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
