@@ -6,15 +6,15 @@ COPY build.gradle /usr/local/app/
 COPY settings.gradle /usr/local/app/
 COPY gradlew /usr/local/app/
 COPY gradle/ /usr/local/app/gradle/
+RUN ./gradlew dependencies --no-daemon
 COPY src/ /usr/local/app/src
-RUN ./gradlew bootJar
+# executa o Gradle, que compila e gera o .jar em build/libs
+RUN ./gradlew bootJar --no-daemon
 
 #Estagio 2
 
 FROM eclipse-temurin:21-jre-noble AS final
 WORKDIR /usr/local/app
-COPY --from=backend-build /usr/local/app/build/libs/payment-reconciliation-service-0.0.1-SNAPSHOT.jar /usr/local/app/app.jar
+COPY --from=backend-build /usr/local/app/build/libs/app.jar /usr/local/app/app.jar
 EXPOSE 8080
 CMD ["java", "-jar", "/usr/local/app/app.jar"]
-
-
