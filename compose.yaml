@@ -1,0 +1,52 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+      oracle:
+        condition: service_healthy
+
+  mongo:
+    image: mongo:8.0
+    volumes:
+      - banco-mongo:/data/db
+    ports:
+      - "27017:27017"
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: ${PASSWORD_MONGO}
+    healthcheck:
+      test: [ "CMD", "mongosh", "--eval", "db.adminCommand('ping')" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+      start_interval: 5s
+
+  oracle:
+    image: gvenzl/oracle-free:23-slim
+    volumes:
+      - banco-oracle:/opt/oracle/oradata
+    ports:
+      - "1521:1521"
+    restart: unless-stopped
+    environment:
+      ORACLE_PASSWORD: ${PASSWORD_ORACLE}
+      APP_USER: reconciliation
+      APP_USER_PASSWORD: ${PASSWORD_USER_ORACLE}
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 120s
+      start_interval: 5s
+
+volumes:
+  banco-oracle:
+  banco-mongo:

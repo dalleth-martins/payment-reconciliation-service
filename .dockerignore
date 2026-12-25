@@ -3,3 +3,4 @@ README.md
 .gradle
 build
 .git
+.env
